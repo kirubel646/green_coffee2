@@ -1,0 +1,22 @@
+.orders .box .date {
+    font-size: 1rem;
+    color: var(--green);
+    margin-bottom: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.orders .box .date i {
+    color: #333;
+}
+
+.orders .box .date.canceled {
+    color: red;
+    font-weight: bold;
+}
+
+.orders .box .date.canceled i {
+    color: red;
+}
+
