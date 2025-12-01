@@ -1,5 +1,7 @@
 <?php 
    include_once('../components/connection.php');
+   // Include the central authentication check
+  //include('../components/admin_auth.php');
    session_start();
 
    if (isset($_POST['login'])) {

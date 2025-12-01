@@ -448,10 +448,23 @@ header.scrolled a:hove{
     line-height: 1.7;
     color: #555;
 }
+  
+/* this is the change that i made to fix the email*/
+
+.acconts .box-container .box p {
+    overflow-wrap: break-word;
+    word-wrap: break-word;
+}
 
 .acconts .box-container .box span{
+    word-break: break-all !important;
+    overflow-wrap: break-word !important;
     color: orange;
 }
+
+
+
+
 .order-container .box-container .box{
     font-size: 1.3rem;
     box-shadow: var(--box-shadow);

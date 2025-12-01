@@ -1,6 +1,6 @@
 <?php
-
-session_start();
+include('auth_check.php');
+//session_start();
 include('../components/connection.php');
 
 $user_id = $_SESSION['user_id'] ?? '';
@@ -41,7 +41,7 @@ if (isset($_POST['submit-btn'])) {
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
      <link rel="stylesheet" href="style.css">
        <link rel="stylesheet" href="style2.css">
-       <!--<link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet">-->
+       <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet">
       <link href='boxicons.min.css' rel='stylesheet'>
 
     <title>Green Coffee - contact page</title>

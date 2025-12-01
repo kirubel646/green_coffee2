@@ -43,7 +43,7 @@ if(isset($_POST['submit'])){
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="style.css">
-    <!--<link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet">-->
+    <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet">
     <link href='boxicons.min.css' rel='stylesheet'>
     <title>green coffee -login now</title>
 </head>
@@ -54,6 +54,9 @@ if(isset($_POST['submit'])){
                 <img src="../images/download.png" alt="">
                  <h1>login now</h1>
                  <p>this is the login form you can login if you register now be fast!!!</p>
+	<?php if(isset($_GET['registered'])): ?>
+	    <p style="color: green; font-weight: bold;">Registration successful! Please log in.</p>
+	<?php endif; ?>
             </div>
             <form action="" method="post">               
                 <div class="input-field">

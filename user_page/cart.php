@@ -1,5 +1,8 @@
 <?php
-session_start(); // Start session early at the top!
+
+include('auth_check.php');
+
+//session_start(); // Start session early at the top!
 include('../components/connection.php');
 
 if(isset($_SESSION['user_id'])){
@@ -78,7 +81,7 @@ if(isset($_POST['empty_cart'])){
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
       <link rel="stylesheet" href="style.css">
        <link rel="stylesheet" href="style2.css">
-       <!--<link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet">-->
+       <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet">
 
        <link href='boxicons.min.css' rel='stylesheet'>
 

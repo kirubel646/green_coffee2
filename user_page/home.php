@@ -1,13 +1,5 @@
 <?php
-session_start(); // Start session early at the top!
-include('../components/connection.php');
-
-if(isset($_SESSION['user_id'])){
-    $user_id = $_SESSION['user_id'];
-
-}else{
-    $user_id = '';
-}
+include('auth_check.php');
 
 if(isset($_POST['logout'])){
      session_destroy();
@@ -28,7 +20,7 @@ if(isset($_POST['logout'])){
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="style.css">
     <link rel="stylesheet" href="style2.css">
-    <!--<link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet">-->
+   <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet">
     <link href='boxicons.min.css' rel='stylesheet'>
 
     <title>Green Coffee - home page</title>
@@ -59,7 +51,7 @@ if(isset($_POST['logout'])){
                     <h1>well come to my shop</h1>
 
                     <p>treyagul.as/ilWOEPFJ:sdankl/iefowq;iguuiofqo;ouu;fogq;u;ioq;uuuhqgouqq;oriebvq;i;vo;iqqqq'iq</p>
-                    <a href="viw_products.php" class="btn">shop now</a>
+                    <a href="view_products.php" class="btn">shop now</a>
                 </div>
                 <div class="hero-dec-top"></div>
                 <div class="hero-dec-bottom"></div>
@@ -73,7 +65,7 @@ if(isset($_POST['logout'])){
                     <h1>well come to my shop</h1>
 
                     <p>treyagul.as/ilWOEPFJ:sdankl/iefowq;iguuiofqo;ouu;fogq;u;ioq;uuuhqgouqq;oriebvq;i;vo;iqqqq'iq</p>
-                    <a href="viw_products.php" class="btn">shop now</a>
+                    <a href="view_products.php" class="btn">shop now</a>
                 </div>
                 <div class="hero-dec-top"></div>
                 <div class="hero-dec-bottom"></div>
@@ -86,7 +78,7 @@ if(isset($_POST['logout'])){
                     <h1>well come to my shop</h1>
 
                     <p>treyagul.as/ilWOEPFJ:sdankl/iefowq;iguuiofqo;ouu;fogq;u;ioq;uuuhqgouqq;oriebvq;i;vo;iqqqq'iq</p>
-                    <a href="viw_products.php" class="btn">shop now</a>
+                    <a href="view_products.php" class="btn">shop now</a>
                 </div>
                 <div class="hero-dec-top"></div>
                 <div class="hero-dec-bottom"></div>
@@ -334,4 +326,4 @@ if(isset($_POST['logout'])){
 
     
 </body>
-</html
+</html>

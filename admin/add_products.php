@@ -2,6 +2,8 @@
 
 <?php 
    include ('../components/connection.php');
+   // Include the central authentication check
+  //include('../components/admin_auth.php');
    session_start();
       $admin_id = $_SESSION['admin_id'];
       if(!isset($admin_id)){
@@ -45,8 +47,10 @@
         if($select_image->rowCount() > 0 && $image != ''){
             $warning_msg[] = 'please rename your image';
         } else {
-            $insert_product = $conn->prepare("INSERT INTO `products` (id, name, price, image, product_detail, status) VALUES (?, ?, ?, ?, ?, ?)");
-            $insert_product->execute([$id, $name, $price, $image, $content, $status]);
+           $insert_product = $conn->prepare("INSERT INTO `products` (id, admin_id, name, price, image,
+            product_detail, status) VALUES (?, ?, ?, ?, ?, ?, ?)");
+            $insert_product->execute([$id, $admin_id, $name, $price, $image, $content, $status]);
+
             $success_msg[] = 'Product inserted successfully!';
         }
     }
@@ -93,9 +97,11 @@
           }
           else{
             $status = 'deactive';
-            $insert_product = $conn->prepare("INSERT INTO `products` (id,name,price,image
-            ,product_detail,status) values(?,?,?,?,?,?)");
-            $insert_product->execute([$id,$name,$price,$image,$content,$status]);
+            $insert_product = $conn->prepare("INSERT INTO `products` (id, admin_id, name, price, image,
+             product_detail, status) VALUES (?, ?, ?, ?, ?, ?, ?)");
+           $insert_product->execute([$id, $admin_id, $name, $price, $image, $content, $status]);
+
+
             $success_msg[] = 'product saced as draft successfully!';
           }
         }

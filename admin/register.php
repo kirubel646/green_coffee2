@@ -1,4 +1,24 @@
-<?php include(__DIR__ . '/../components/connection.php'); 
+<?php 
+
+include(__DIR__ . '/../components/connection.php');
+
+// Include the central authentication check
+//include('../components/admin_auth.php');
+session_start();
+
+// Check if any admin is already registered
+$select_admin_count = $conn->prepare("SELECT COUNT(*) FROM `admin`");
+$select_admin_count->execute();
+$admin_count = $select_admin_count->fetchColumn();
+
+// If an admin exists, redirect to login page
+if ($admin_count > 0) {
+    header('location: login.php');
+    exit;
+}
+
+// If no admin exists, proceed with registration (initial setup)
+ 
      if(isset($_POST['register'])) {
         $id = uniqid('admin_');
 

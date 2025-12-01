@@ -45,7 +45,7 @@ if(isset($_POST['submit'])){
             $insert_user = $conn->prepare("INSERT INTO `users` (id, name, email, password, user_type) VALUES (?, ?, ?, ?, ?)");
             $insert_user->execute([$id, $name, $email, $pass, $user_type]);
 
-           header('location: home.php');
+           header('location: login.php?registered=true');
            $select_user = $conn->prepare("SELECT * FROM `users` where email = ? AND password = >");
            $select_user->execute([$email,$pass]);
            $row = $select_user->fetch(PDO::FETCH_ASSOC);
@@ -73,7 +73,7 @@ if(isset($_POST['submit'])){
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="style.css">
-    <!--<link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet">-->
+    <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet">
     <link href='boxicons.min.css' rel='stylesheet'>
     <title>green coffee -register now</title>
 </head>

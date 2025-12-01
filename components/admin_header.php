@@ -22,6 +22,7 @@ $admin_id = $_SESSION['admin_id']; // ← assign admin ID from session
             <a href="add_products.php">Add Product</a>
             <a href="view_product.php">View Product</a>
             <a href="user_accont.php">Accounts</a>
+            <a href="register_new_admin.php">Register Admin</a>
           </nav>
           <div class="icons">
             <i class="bx bxs-user" id="user-btn"></i>
@@ -43,7 +44,7 @@ $admin_id = $_SESSION['admin_id']; // ← assign admin ID from session
             <div class="flex-btn">
                 <a href="profile.php" class="btn">profile</a>
                 <a href="login.php" class="btn">login</a>
-                <a href="../components/admin_lolgout.php" onclick="return confirm('logout from this website');" class="btn">logout</a>
+                <a href="../components/admin_logout.php" onclick="return confirm('logout from this website');" class="btn">logout</a>
             </div>
 
             <?php 

@@ -1,6 +1,3 @@
-
-
-
 <?php 
    include ('../components/connection.php');
    session_start();
@@ -120,7 +117,7 @@
                   ?>
                   <h3><?= $num_of_orders?></h3>
                   <p>total orders placed</p>
-                  <a href="order.php" class="btn">view orders</a>
+                  <a href="order.php?status=all" class="btn">view orders</a>
                </div>
               <div class="box">
                   <?php
@@ -130,8 +127,8 @@
 
                   ?>
                   <h3><?= $num_of_confirm_orders?></h3>
-                  <p>total confirm orders</p>
-                  <a href="order.php" class="btn">view confirm orders</a>
+<p>total pending orders</p>
+	                  <a href="order.php?status=pending" class="btn">view pending orders</a>
                </div>
                <div class="box">
                   <?php
@@ -141,8 +138,8 @@
 
                   ?>
                   <h3><?= $num_of_canceled_orders?></h3>
-                  <p>total canceled orders</p>
-                  <a href="order.php" class="btn">view confirm orders</a>
+<p>total canceled orders</p>
+	                  <a href="order.php?status=canceled" class="btn">view canceled orders</a>
                </div>
              </div>
            

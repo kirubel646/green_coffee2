@@ -2,6 +2,11 @@
 session_start(); // Start session early at the top!
 include('../components/connection.php');
 
+$success_msg = [];
+$warning_msg = [];
+$info_msg = [];
+$error_msg = [];
+
 if(isset($_SESSION['user_id'])){
     $user_id = $_SESSION['user_id'];
 
@@ -91,9 +96,6 @@ if(isset($_POST['place_order'])){
 }
 
 
-    else{
-      $warning_msg[] = 'something went wrong';
-    }
 
 
 
@@ -115,7 +117,7 @@ if(isset($_POST['place_order'])){
      <link rel="stylesheet" href="style.css">
       <link rel="stylesheet" href="style2.css">
      <!-- Include this to enable boxicons -->
-      <!--<link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet">-->
+    <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet">
      <link href='boxicons.min.css' rel='stylesheet'>
     <title>Green Coffee -checkout page</title>
 </head>

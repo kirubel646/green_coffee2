@@ -1,5 +1,7 @@
 <?php 
    include ('../components/connection.php');
+   // Include the central authentication check
+   //include('../components/admin_auth.php');
    session_start();
       $admin_id = $_SESSION['admin_id'];
       if(!isset($admin_id)){
@@ -50,6 +52,11 @@
                   if($select_products->rowCount() > 0){
                     while($fetch_products = $select_products->fetch(PDO::FETCH_ASSOC)){
 
+                      // today added for test only
+                      $get_admin = $conn->prepare("SELECT name FROM admin WHERE id = ?");
+                      $get_admin->execute([$fetch_products['admin_id']]);
+                      $added_by = $get_admin->fetchColumn();
+
                   
                 ?>
                 <form action="" method="post" class="box">
@@ -62,8 +69,21 @@
                     <div class="status" style="color: <?= $fetch_products['status'] == 'active' ? 'green' : 'red'; ?>;">
                         <?= $fetch_products['status']; ?>
                     </div>
+
+
+                     <!-- ths is also for test not real code -->
                     <div class="price">$<?= $fetch_products['price']; ?>/-</div>
-                    <div class="title"><?= $fetch_products['name']; ?></div>
+                  <div class="title"><?= $fetch_products['name']; ?></div>
+
+                  <?php
+                  // Fetch admin name
+                  $get_admin = $conn->prepare("SELECT name FROM admin WHERE id = ?");
+                  $get_admin->execute([$fetch_products['admin_id']]);
+                  $added_by = $get_admin->fetchColumn();
+                  ?>
+                    <p><strong>Added by:</strong> <?= htmlspecialchars($admin_id) ?></p>
+
+                    
                     
                     <div class="flex-btn">
                         <a href="edit_product.php?id=<?= $fetch_products['id']; ?>"

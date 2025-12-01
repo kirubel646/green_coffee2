@@ -1,4 +1,3 @@
-
 <?php 
    include ('../components/connection.php');
    session_start();
@@ -67,13 +66,29 @@
 
           </div>
            <section class="order-container">
-             <h1 class="heading"> total order placed</h1>
              
+                <?php
+                  $status_filter = isset($_GET['status']) ? htmlspecialchars($_GET['status'], ENT_QUOTES, 'UTF-8') : 'all';
+                  $sql_where = '';
+                  $params = [];
+                  $heading_text = 'total orders placed';
+
+                  if ($status_filter == 'pending') {
+                      $sql_where = ' WHERE status = ?';
+                      $params = ['pending'];
+                      $heading_text = 'pending orders';
+                  } elseif ($status_filter == 'canceled') {
+                      $sql_where = ' WHERE status = ?';
+                      $params = ['canceled'];
+                      $heading_text = 'canceled orders';
+                  }
+
+                  $select_orders = $conn->prepare("SELECT * FROM `orders`" . $sql_where);
+                  $select_orders->execute($params);
+                ?>
+                <h1 class="heading"><?= $heading_text ?></h1>
              <div class="box-container">
                 <?php
-                  $select_orders = $conn->prepare("SELECT *FROM `orders`");
-                  $select_orders->execute();
-
 
                   if($select_orders->rowCount() > 0){
                      while($fetch_orders = $select_orders->fetch(PDO::FETCH_ASSOC)){

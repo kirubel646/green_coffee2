@@ -1,5 +1,7 @@
 <?php 
    include ('../components/connection.php');
+   // Include the central authentication check
+  //include('../components/admin_auth.php');
    session_start();
       $admin_id = $_SESSION['admin_id'];
       if(!isset($admin_id)){
