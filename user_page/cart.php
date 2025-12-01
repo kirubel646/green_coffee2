@@ -85,6 +85,7 @@ if(isset($_POST['empty_cart'])){
 
        <link href='boxicons.min.css' rel='stylesheet'>
 
+       
     <title>Green Coffee - cart page</title>
 </head>
 <body>

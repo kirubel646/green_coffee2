@@ -216,6 +216,7 @@ if(isset($_POST['place_order'])){
                       <p>Address Type <span>*</span></p>
                       <select name="address_type" class="input">
                         <option value="home">Home</option>
+                        
                         <option value="office">Office</option>
                       </select>
                     </div>
